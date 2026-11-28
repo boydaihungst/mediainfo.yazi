@@ -179,7 +179,7 @@ function M:peek(job)
 					x = job.area.x,
 					y = job.area.y,
 					w = job.area.w,
-					h = mediainfo_height > 0 and math.max(job.area.h - mediainfo_height, job.area.h / 2) or job.area.h,
+					h = mediainfo_height > 0 and math.max(job.area.h - mediainfo_height, math.ceil(job.area.h / 2)) or job.area.h,
 				})
 			)
 		or nil
