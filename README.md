@@ -15,6 +15,7 @@
   - [Preview](#preview)
   - [Installation](#installation)
   - [Configuration:](#configuration)
+    - [Large Sixel previews over SSH](#large-sixel-previews-over-ssh)
   - [Custom theme](#custom-theme)
   <!--toc:end-->
 
@@ -139,6 +140,17 @@ Create `.../yazi/yazi.toml` and add:
 [tasks]
   image_alloc      = 1073741824        # = 1024*1024*1024 = 1024MB
 
+```
+
+### Large Sixel previews over SSH
+
+If larger Sixel images disappear when you run Yazi over SSH from a tmux pane,
+check `tmux show-options -sv input-buffer-size` on the host running tmux.
+tmux 3.7b discards a graphics sequence that exceeds its input buffer. To allow
+up to 100 MiB, add this to that server's tmux configuration and reload it.
+
+```tmux
+set -s input-buffer-size 104857600
 ```
 
 ## (Optional) Custom theme
